@@ -2,280 +2,136 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>安卓手机界面模拟器</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>iiibrick OS v3.0</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="phone-container">
-        <!-- 状态栏 -->
+    <div id="splash-screen">
+        <div class="splash-content"><h1 class="pixel-text">iiibrick</h1><div class="loader"></div></div>
+    </div>
+
+    <div class="phone-wrapper">
+        <!-- 全局状态栏 -->
         <div class="status-bar">
-            <div class="time">9:41</div>
-            <div class="status-icons">
-                <i class="fas fa-signal"></i>
-                <i class="fas fa-wifi"></i>
-                <i class="fas fa-battery-full"></i>
+            <div class="status-left"><span id="st-time">13:41</span></div>
+            <div class="status-right">
+                <i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i><span>56%</span>
             </div>
         </div>
 
-        <div class="screen-content">
-            <!-- 锁屏界面 -->
-            <div class="lock-screen" id="lockScreen">
-                <div class="lock-time" id="lockTime">9:41</div>
-                <div class="lock-date" id="lockDate">星期三, 6月5日</div>
-                <div class="lock-prompt">
-                    <i class="fas fa-chevron-up"></i>
-                    <span>上滑解锁</span>
+        <!-- 1. 主屏幕容器 -->
+        <div id="home-screen" class="app-layer active">
+            <div class="home-scroll-area">
+                <!-- 头部信息 -->
+                <div class="home-header">
+                    <div class="date-display">2025年12月29日</div>
+                    <div class="time-display">13:41</div>
+                    <div class="motto-box">✨ Keep your soul free ✨</div>
                 </div>
-                <button class="unlock-btn" id="unlockBtn">点击解锁</button>
-                <div class="upload-background">
-                    <label class="upload-label">
-                        <i class="fas fa-image"></i>
-                        <span>上传锁屏背景</span>
-                        <input type="file" id="backgroundUpload" accept="image/*" style="display: none;">
-                    </label>
-                </div>
-            </div>
 
-            <!-- 主屏幕 -->
-            <div class="home-screen" id="homeScreen">
-                <div class="app-grid">
-                    <!-- 第一行 -->
-                    <div class="app-icon chat" data-app="chat">
-                        <i class="fas fa-comments"></i>
-                        <span class="app-name">微信</span>
+                <!-- 长条毛玻璃卡片 -->
+                <div class="frosted-long-card">Recent Notes / Memories...</div>
+
+                <!-- 下方功能区：位置上移 -->
+                <div class="home-main-layout">
+                    <!-- 左侧方形卡片 -->
+                    <div class="frosted-square-card" onclick="changeHomeImage()">
+                        <img id="home-square-img" src="https://api.iconify.design/pixelarticons:image-plus.svg">
+                        <div class="img-overlay"><i class="fas fa-upload"></i></div>
                     </div>
-                    <div class="app-icon settings" data-app="settings">
-                        <i class="fas fa-cog"></i>
-                        <span class="app-name">设置</span>
-                    </div>
-                    <!-- 其他空位 -->
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <!-- 第二行 -->
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <!-- 第三行 -->
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <!-- 第四行 -->
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <!-- 第五行 -->
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                    <div class="app-icon empty"></div>
-                </div>
-                
-                <!-- 底部dock -->
-                <div class="dock">
-                    <div class="dock-app chat" data-app="chat">
-                        <i class="fas fa-comments"></i>
-                    </div>
-                    <div class="dock-app settings" data-app="settings">
-                        <i class="fas fa-cog"></i>
-                    </div>
-                    <div class="dock-app empty">
-                        <i class="far fa-circle"></i>
-                    </div>
-                    <div class="dock-app empty">
-                        <i class="far fa-circle"></i>
+                    <!-- 右侧iOS图标组 -->
+                    <div class="ios-grid">
+                        <div class="ios-item"><div class="ios-icon" style="background:#FF9500;"><i class="fas fa-sun"></i></div><span>天气</span></div>
+                        <div class="ios-item"><div class="ios-icon" style="background:#5856D6;"><i class="fas fa-music"></i></div><span>音乐</span></div>
+                        <div class="ios-item"><div class="ios-icon" style="background:#FF2D55;"><i class="fas fa-heart"></i></div><span>健康</span></div>
+                        <div class="ios-item"><div class="ios-icon" style="background:#007AFF;"><i class="fas fa-folder"></i></div><span>文件</span></div>
                     </div>
                 </div>
             </div>
+            <!-- 主屏幕 Dock -->
+            <div class="dock-bar">
+                <div class="dock-btn" onclick="openApp('wechat')"><img id="ic-wc" src="https://api.iconify.design/pixelarticons:message-text.svg"><span>微信</span></div>
+                <div class="dock-btn" onclick="openApp('settings')"><img id="ic-set" src="https://api.iconify.design/pixelarticons:sliders.svg"><span>设置</span></div>
+                <div class="dock-btn" onclick="toggleFullscreen()"><i class="fas fa-expand"></i><span>全屏</span></div>
+            </div>
+        </div>
 
-            <!-- 界面1：聊天列表界面（只有顶部和底部模态框） -->
-            <div class="app-screen" id="chatListScreen">
-                <div class="app-header">
-                    <button class="back-btn" id="backFromChatList">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <div class="app-title">微信</div>
-                    <button class="header-action" id="addChatBtn">
-                        <i class="fas fa-plus"></i>
-                    </button>
-                </div>
-                <div class="app-content" id="chatListContent">
-                    <!-- 这里初始为空，没有聊天时只有提示词 -->
-                </div>
-                <div class="nav-bar">
-                    <div class="nav-item active" id="navChats">
-                        <i class="fas fa-comment"></i>
-                        <span class="nav-text">聊天</span>
-                    </div>
-                    <div class="nav-item" id="navContacts">
-                        <i class="fas fa-address-book"></i>
-                        <span class="nav-text">联系人</span>
-                    </div>
+        <!-- 2. 微信 App 容器 -->
+        <div id="wechat-app" class="app-layer">
+            <div id="wc-list-page" class="sub-page active">
+                <div class="app-header"><i class="fas fa-chevron-left" onclick="goHome()"></i><span>微信</span><i></i></div>
+                <div class="app-body"><div id="chat-list-box"><p class="empty-hint">暂时没有聊天内容</p></div></div>
+                <div class="app-footer">
+                    <div class="footer-tab active" onclick="switchWCTab('list')">聊天</div>
+                    <div class="footer-tab" onclick="switchWCTab('contacts')">联系人</div>
                 </div>
             </div>
-
-            <!-- 界面2：聊天对话界面（独立界面） -->
-            <div class="app-screen" id="chatScreen">
-                <div class="chat-header">
-                    <button class="back-btn" id="backFromChat">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <div class="chat-avatar" id="currentChatAvatar">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <div class="chat-contact-name" id="currentChatName">联系人</div>
-                </div>
-                <div class="messages-container" id="messagesContainer">
-                    <!-- 消息将在这里动态生成 -->
-                </div>
-                <div class="input-area">
-                    <button class="voice-btn">
-                        <i class="fas fa-microphone"></i>
-                    </button>
-                    <input type="text" class="message-input" id="messageInput" placeholder="输入消息...">
-                    <button class="send-btn" id="sendMessageBtn">
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                    <button class="generate-btn" id="generateResponseBtn">
-                        <i class="fas fa-robot"></i>
-                    </button>
+            <div id="wc-chat-page" class="sub-page">
+                <div class="app-header"><i class="fas fa-chevron-left" onclick="switchWCTab('list')"></i><span id="chat-title">昵称</span><i></i></div>
+                <div id="msg-flow" class="msg-box"></div>
+                <div class="wc-input-area">
+                    <i class="fas fa-microphone"></i><input type="text" id="chat-in" placeholder="对话框"><i class="fas fa-paper-plane" id="btn-send"></i><i class="fas fa-robot" id="btn-gen"></i>
                 </div>
             </div>
-
-            <!-- 界面3：联系人列表界面 -->
-            <div class="app-screen" id="contactsScreen">
-                <div class="app-header">
-                    <button class="back-btn" id="backFromContactsList">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <div class="app-title">通讯录</div>
+            <div id="wc-contacts-page" class="sub-page">
+                <div class="app-header"><i class="fas fa-chevron-left" onclick="switchWCTab('list')"></i><span>通讯录</span><i></i></div>
+                <div class="app-body">
+                    <div class="add-bar" onclick="showAddModal()">添加联系人</div>
+                    <div id="contacts-box"></div>
                 </div>
-                <div class="app-content">
-                    <div class="add-contact-bar">
-                        <button class="add-contact-btn" id="addContactBtn">
-                            <i class="fas fa-plus"></i>
-                            <span>添加联系人</span>
-                        </button>
-                    </div>
-                    <div class="contacts-list" id="contactsList">
-                        <!-- 联系人列表将在这里动态生成 -->
-                    </div>
-                </div>
-                <div class="nav-bar">
-                    <div class="nav-item" id="navChats2">
-                        <i class="fas fa-comment"></i>
-                        <span class="nav-text">聊天</span>
-                    </div>
-                    <div class="nav-item active" id="navContacts2">
-                        <i class="fas fa-address-book"></i>
-                        <span class="nav-text">联系人</span>
-                    </div>
+                <div class="app-footer">
+                    <div class="footer-tab" onclick="switchWCTab('list')">聊天</div>
+                    <div class="footer-tab active" onclick="switchWCTab('contacts')">联系人</div>
                 </div>
             </div>
+        </div>
 
-            <!-- 设置APP界面 -->
-            <div class="app-screen" id="settingsScreen">
-                <div class="app-header">
-                    <button class="back-btn" id="backFromSettings">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <div class="app-title">设置</div>
+        <!-- 3. 设置 App 容器 -->
+        <div id="settings-app" class="app-layer">
+            <div id="set-main-page" class="sub-page active">
+                <div class="app-header"><i class="fas fa-chevron-left" onclick="goHome()"></i><span>设置</span><i></i></div>
+                <div class="minimal-list">
+                    <div class="minimal-row" onclick="openSetSub('api')"><span>API 设置</span><i class="fas fa-chevron-right"></i></div>
+                    <div class="minimal-row" onclick="openSetSub('beautify')"><span>美化板块</span><i class="fas fa-chevron-right"></i></div>
                 </div>
-                <div class="app-content">
-                    <div class="api-settings-form">
-                        <div class="form-group">
-                            <label class="form-label">API Base URL</label>
-                            <input type="text" class="form-input" id="apiBaseUrl" placeholder="https://api.openai.com/v1">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">API Key</label>
-                            <input type="password" class="form-input" id="apiKey" placeholder="输入您的API密钥">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Model Name</label>
-                            <input type="text" class="form-input" id="modelName" placeholder="gpt-3.5-turbo">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">测试站点</label>
-                            <div class="test-site-container">
-                                <input type="text" class="form-input" id="testSite" placeholder="https://api520.pro/v1" value="https://api520.pro/v1">
-                                <button class="test-site-btn" id="testSiteBtn">测试连接</button>
-                            </div>
-                            <div class="site-status" id="siteStatus"></div>
-                        </div>
-                        <button class="save-settings-btn" id="saveSettingsBtn">保存设置</button>
-                    </div>
+            </div>
+            <div id="set-api-page" class="sub-page">
+                <div class="app-header"><i class="fas fa-chevron-left" onclick="openSetSub('main')"></i><span>API 设置</span><button onclick="fetchModels()" class="api-btn">拉取</button></div>
+                <div class="p-20">
+                    <label class="l">Base URL</label><input type="text" id="api-base" value="https://api520.pro/v1" class="i">
+                    <label class="l">API Key</label><input type="password" id="api-key" class="i">
+                    <label class="l">选择模型</label><select id="api-model" class="i"><option>请先拉取</option></select>
+                    <button class="b-save" onclick="saveApi()">保存配置</button>
+                </div>
+            </div>
+            <div id="set-beautify-page" class="sub-page">
+                <div class="app-header"><i class="fas fa-chevron-left" onclick="openSetSub('main')"></i><span>美化板块</span><i></i></div>
+                <div class="p-20">
+                    <label class="l">微信图标 URL</label><input type="text" id="custom-wc" class="i">
+                    <label class="l">设置图标 URL</label><input type="text" id="custom-set" class="i">
+                    <button class="b-save" onclick="applyIcons()">应用修改</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 界面4：添加联系人模态框（独立弹出界面） -->
-    <div class="modal-overlay" id="addContactModal" style="display: none;">
-        <div class="modal-content">
-            <div class="modal-header">添加联系人</div>
+    <!-- 弹窗：界面4 -->
+    <div id="add-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-top"><span>添加联系人</span><i class="fas fa-times" onclick="closeAddModal()"></i></div>
             <div class="modal-body">
-                <div class="form-group">
-                    <label class="form-label">头像</label>
-                    <div class="avatar-upload">
-                        <div class="avatar-preview" id="avatarPreview">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="avatar-input">
-                            <input type="text" class="form-input" id="avatarUrl" placeholder="输入头像URL或上传图片">
-                            <input type="file" id="avatarFile" accept="image/*" style="margin-top: 10px;">
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">名字 (AI角色名)</label>
-                    <input type="text" class="form-input" id="contactName" placeholder="输入AI需要扮演的角色名">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">昵称 (显示名称)</label>
-                    <input type="text" class="form-input" id="contactNickname" placeholder="输入聊天中显示的昵称">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">他是谁 (角色设定)</label>
-                    <textarea class="form-input" id="contactRole" rows="4" placeholder="输入AI需要扮演的角色详细设定"></textarea>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">你是谁 (用户设定)</label>
-                    <textarea class="form-input" id="contactUserRole" rows="4" placeholder="输入AI需要为角色匹配的用户详细设定"></textarea>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" id="cancelContactBtn">取消</button>
-                <button class="btn btn-primary" id="saveContactBtn">保存</button>
+                <label>头像 URL</label><input type="text" id="in-avatar">
+                <label>名字 (AI扮演名)</label><input type="text" id="in-name">
+                <label>昵称 (显示名)</label><input type="text" id="in-nickname">
+                <label>他是谁 (Prompt)</label><textarea id="in-role" rows="3"></textarea>
+                <label>你是谁 (User Prompt)</label><textarea id="in-user" rows="3"></textarea>
+                <button class="modal-save" onclick="saveNewContact()">保存</button>
             </div>
         </div>
     </div>
-
-    <!-- 创建聊天模态框 -->
-    <div class="modal-overlay" id="createChatModal" style="display: none;">
-        <div class="modal-content">
-            <div class="modal-header">发起聊天</div>
-            <div class="modal-body">
-                <div id="contactSelectSection">
-                    <div class="form-group">
-                        <label class="form-label">选择联系人</label>
-                        <select class="form-input" id="chatContactSelect">
-                            <!-- 联系人选项将动态生成 -->
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" id="cancelChatBtn">取消</button>
-                <button class="btn btn-primary" id="createChatBtn">创建</button>
-            </div>
-        </div>
-    </div>
-
+    <input type="file" id="img-upload" style="display:none" accept="image/*" onchange="processLocalImg(this)">
     <script src="script.js"></script>
 </body>
 </html>
